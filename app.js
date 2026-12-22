@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id)
 const scene=makeScene($('world'),$('art')),seen=new Set()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let positions=[],active=0,hover=-1,angle=0,goal=0,spread=0,scattered=false
-let modal=null,introTimer,messageTimer,drag=null,prior=null,idle=0
+let modal=null,messageTimer,drag=null,prior=null,idle=0
 const presets=[3,1,6,0,4,7,2,5]
 const buttons=lineup.map(([sport],i)=>{
  const btn=document.createElement('button')
@@ -24,7 +24,6 @@ function notice(text){
 }
 setupMusic(notice)
 function setModal(which){
- clearTimeout(introTimer)
  pressedReveal=false;const prev=modal;modal=which
  if(prev==null)prior=document.activeElement
  $('reveal').hidden=false
@@ -34,24 +33,21 @@ function setModal(which){
 }
 function close(){
  if(modal===null)return
- clearTimeout(introTimer)
  modal=null;$('reveal').hidden=true;$('portrait').replaceChildren()
  for(const el of document.querySelectorAll('header,nav,#targets'))el.inert=false
  prior?.focus?.({preventScroll:true})
  idle=performance.now()
 }
-function openGift(i,intro=false){
+function openGift(i){
  if($('instructions').open)return
  active=i;hover=-1
  setModal(i)
- $('kicker').textContent=intro?'First on the tree':'Under the Christmas Tree'
+ $('kicker').textContent='Under the Christmas Tree'
  $('sport').textContent=lineup[i][0]
  $('message').textContent=wishes[i]
  $('portrait').replaceChildren(portrait(i,$('art')))
- if(!intro){
  seen.add(i);$('count').textContent=seen.size+' / 8'
  buttons[i].setAttribute('aria-label','Reopen '+lineup[i][0]+' gift')
- }
  const [box,lid]=wrap(i)
  for(const piece of [box,lid]){
  $('portrait').append(piece)
@@ -67,7 +63,7 @@ function openGift(i,intro=false){
  if(!reduced) {
  const pos=positions[i]
  const panel=$('portrait')
- if(pos&&!intro){
+ if(pos){
  const rect=panel.getBoundingClientRect()
  const dx=pos.px-rect.left-rect.width*.5,dy=pos.py-rect.top-rect.height*.74
  panel.animate([{translate:dx+'px '+dy+'px',scale:.2},{translate:'0 0',scale:1}],{duration:410,easing:'cubic-bezier(.22,.75,.28,1)'})
@@ -86,7 +82,6 @@ function openGift(i,intro=false){
  flake.animate(frames,{delay:250+Math.random()*150,duration:1150+Math.random()*640,fill:'forwards'}).onfinish=()=>flake.remove()
  }
  }
- if(intro)introTimer=setTimeout(close,reduced?5400:4400)
 }
 function greet(){
  setModal('wish')
@@ -210,7 +205,6 @@ async function startTree(){
  }
  document.querySelector('main').inert=false
  requestAnimationFrame(anim)
- openGift(0,true)
 }
 document.querySelector('main').inert=true
 await startTree()
