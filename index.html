@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061728">
+<title>Under the Christmas Tree</title>
+<link rel="stylesheet" href="style.css"><link rel="preload" href="assets/figurines.png" as="image">
+</head>
+<body>
+<svg class="icons" aria-hidden="true"><defs>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M9 16V5l12-3v12M9 9l12-3"/><ellipse cx="5.5" cy="17.8" rx="3.5" ry="2.8"/><ellipse cx="17.5" cy="15.8" rx="3.5" ry="2.8"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14m0-14C9 0 3 1 5 5q1 2 7 2c3-7 9-6 7-2q-1 2-7 2"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M6.4 13V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-7a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v7c0 10-10 10-13 5l-3.6-6c-1.1-2 1.1-3.5 2.6-2z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12C-2 5 7 0 12 6 17 0 26 5 20.5 12z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m10 3 2.2 7 6.8 2-6.8 2-2.2 7-2.2-7L1 12l6.8-2zM19 1v6m-3-3h6m-3 13v5m-2.5-2.5h5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 3-3 2-3 5m0 3v.2"/></symbol>
+</defs></svg>
+<audio id="soundtrack" preload="auto" loop src="assets/snow-day.mp3"></audio>
+<img id="art" src="assets/figurines.png" width="1536" height="1024" fetchpriority="high" alt="" hidden>
+<main>
+<canvas id="world" aria-label="A rotating Christmas tree made of light, with eight presents."></canvas>
+<div id="targets" role="group" aria-label="Presents"></div>
+<header>
+<div class="left"><button type="button" class="music" aria-label="Play music" aria-pressed="false"><svg aria-hidden="true"><use href="#notes"/></svg><span>Play music</span></button><div id="score" role="status"><svg><use href="#gift"/></svg><span id="count">0 / 8</span><span class="wide"> opened</span></div></div>
+<h1>Under the Christmas Tree</h1>
+<div class="right">
+<button id="camera" aria-label="Start hand gestures" aria-pressed="false"><svg><use href="#hand"/></svg><span id="camLabel">Hand gestures</span></button>
+<button id="guide" aria-label="How to play"><svg><use href="#help"/></svg></button></div>
+</header>
+<div id="tracking" hidden><span class="light"></span><span id="status"></span></div>
+<div id="notice" role="status" hidden></div>
+<div id="hint">Drag to rotate <b>✦</b> Tap a face to unwrap</div>
+<nav aria-label="Tree actions">
+<button id="prev" class="circle" aria-label="Previous gift"><svg><use href="#left"/></svg></button>
+<button id="scatter"><svg><use href="#star"/></svg><span>Scatter</span></button>
+<button id="wish"><svg><use href="#heart"/></svg>Greeting</button>
+<button id="next" class="circle" aria-label="Next gift"><svg style="transform:scaleX(-1)"><use href="#left"/></svg></button>
+</nav>
+<section id="reveal" hidden aria-labelledby="sport" aria-describedby="message" role="dialog" aria-modal="true">
+<button type="button" class="music" aria-label="Play music" aria-pressed="false"><svg aria-hidden="true"><use href="#notes"/></svg><span>Play music</span></button>
+<button id="return" class="circle" aria-label="Back to tree"><svg><use href="#close"/></svg></button>
+<div id="portrait"></div>
+<div id="caption"><small id="kicker"></small><h2 id="sport"></h2><p id="message"></p></div>
+<button id="back">Back to tree</button>
+</section>
+<dialog id="instructions">
+<form method="dialog"><button class="circle" aria-label="Close instructions"><svg><use href="#close"/></svg></button></form>
+<h2>Explore the tree</h2>
+<p>Drag to turn the tree. Tap a face to open its gift, then tap again to return. The arrows highlight each gift in turn.</p>
+<h3>Hands-free play</h3>
+<p>Tap the hand icon and allow camera access. Keep your whole hand in view. Video stays on this device.</p>
+<dl>
+<dt>Move sideways</dt><dd>Rotate the tree</dd>
+<dt>Pinch and release</dt><dd>Open or return a gift</dd>
+<dt>Hold your palm still for a second</dt><dd>Scatter the lights</dd>
+<dt>Hold a fist</dt><dd>Rebuild the tree</dd>
+<dt>Two-hand heart</dt><dd>Show the greeting</dd>
+</dl>
+<p>Touch your index fingertips together and your thumb tips together for the heart. Use the camera button again to stop.</p>
+</dialog>
+<video id="feed" playsinline muted hidden></video>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

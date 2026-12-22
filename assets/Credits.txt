@@ -1,0 +1,5 @@
+MediaPipe Tasks Vision 0.10.22-rc.20250304, Google LLC, Apache License 2.0.
+https://github.com/google-ai-edge/mediapipe
+Hand Landmarker float16 model, revision 1
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Cormorant Garamond and DM Sans via Fontsource. See bundled font licenses.
